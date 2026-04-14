@@ -1,5 +1,10 @@
 # VizComponents
 
+[![Version](https://img.shields.io/badge/version-0.0.9-blue.svg)](https://github.com/crgl-ca/hn-rt-viz)
+[![License](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/crgl-ca/hn-rt-viz/blob/master/LICENSE)
+![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)
+[![Dependabot](https://github.com/crgl-ca/dveg-rt/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/crgl-ca/hn-rt-viz/actions/workflows/dependabot/dependabot-updates)
+
 **Vizualisation components for Hydronet**
 
 These components are designed to be used in a django project. 
@@ -53,7 +58,7 @@ def bar_view(request):
 
 **Delta Arrow:**
 
-<img src="img/arrows.png" width="500"/>
+<img src="viz_components/static/viz_components/img/arrows.png" width="500"/>
 
 An up- or down- arrow designed to represent change in a metric, drawn using html canvas.
 
@@ -67,7 +72,7 @@ An up- or down- arrow designed to represent change in a metric, drawn using html
 
 **Progress Bar:**
 
-<img src="img/progress.png" width="300"/>
+<img src="viz_components/static/viz_components/img/progress.png" width="300"/>
 
 A progress bar that may potentially include multiple components representing different 
 stages of progress towards a goal, or multiple components progressing towards component-specific sub-goals.
@@ -87,7 +92,7 @@ an instance of _Progress_
 
 **Simple Progress Bar:**
 
-<img src="img/progress_simple.png" width="300"/>
+<img src="viz_components/static/viz_components/img/progress_simple.png" width="300"/>
 
 A progress bar that shows progress in a single metric towards a goal.
 Utilizes the bootstrap progress bar component.
@@ -101,7 +106,7 @@ an instance of _ProgressBar_
 
 **Doughnut Chart**
 
-<img src="img/doughnut.png" width="200"/>
+<img src="viz_components/static/viz_components/img/doughnut.png" width="200"/>
 
 A doughnut chart with optional center text. Implemented using chart.js.
 
@@ -118,7 +123,7 @@ A doughnut chart with optional center text. Implemented using chart.js.
 
 **Stacked Doughnut Chart**
 
-<img  src="img/stacked_doughnut.png" width="200"/>
+<img src="viz_components/static/viz_components/img/stacked_doughnut.png" width="200"/>
 
 A doughnut chart with optional center text and multiple rings representing a breakdown into
 a set of two hierarchical categories. Implemented using chart.js.
@@ -138,7 +143,7 @@ a set of two hierarchical categories. Implemented using chart.js.
 
 **Bar Chart**
 
-![](img/barchart.png)
+![](viz_components/static/viz_components/img/barchart.png)
 
 ![stacked_bar_chart.png](img%2Fstacked_bar_chart.png)
 A specialized bar chart that compares a set of metrics to benchmarks. (E.g.,

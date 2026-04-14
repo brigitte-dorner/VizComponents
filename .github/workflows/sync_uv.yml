@@ -1,0 +1,23 @@
+name: Upgrade UV lockfile dependencies
+
+# Enable Buildkit and let compose use it to speed up image building
+env:
+  DOCKER_BUILDKIT: 1
+  COMPOSE_DOCKER_CLI_BUILD: 1
+
+on:
+  schedule:
+    - cron: '20 3 * * 0'
+
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  uv-upgrade:
+    uses: crgl-ca/hn-fabfile/.github/workflows/sync_uv.yml@0.11.0
+    with:
+      commit-to: master
+    secrets: inherit

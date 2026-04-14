@@ -1,0 +1,36 @@
+name: Verify Private Package Installation
+
+on:
+  push:
+    tags:
+      - '*.*.*'
+  workflow_dispatch:
+
+
+jobs:
+  update-lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: crgl-ca/hn-fabfile/.github/actions/update-lock@0.11.0
+        with:
+          ssh-key: ${{ secrets.SSH_PRIVATE_KEY_B64 }}
+          commit-to: master
+  verify_pip_install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: crgl-ca/hn-fabfile/.github/actions/verify-install@0.11.0
+        with:
+          install-type: 'git'
+          package-name: 'viz_components'
+          ref: ${{ github.ref_name }}
+          ssh-key: ${{ secrets.SSH_PRIVATE_KEY_B64 }}
+
+  verify_editable_install:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: crgl-ca/hn-fabfile/.github/actions/verify-install@0.11.0
+        with:
+          install-type: 'editable'
+          package-name: 'viz_components'
+          ref: ${{ github.ref_name }}
+          ssh-key: ${{ secrets.SSH_PRIVATE_KEY_B64 }}

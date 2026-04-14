@@ -1,0 +1,41 @@
+name: Continuous Integration
+# Enable Buildkit and let compose use it to speed up image building
+env:
+  DOCKER_BUILDKIT: 1
+  COMPOSE_DOCKER_CLI_BUILD: 1
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+        [master]
+    paths:
+        - viz_components/**
+        - pyproject.toml
+
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}
+
+jobs:
+  ci:
+    runs-on: [hn, ccl]
+    environment: ci
+    env:
+      DJANGO_SOCIAL_AUTH0_DOMAIN: ${{ secrets.DJANGO_SOCIAL_AUTH0_DOMAIN }}
+      DJANGO_SOCIAL_AUTH0_CLIENT_ID: ${{ secrets.DJANGO_SOCIAL_AUTH0_CLIENT_ID }}
+      DJANGO_SOCIAL_AUTH0_CLIENT_SECRET: ${{ secrets.DJANGO_SOCIAL_AUTH0_CLIENT_SECRET }}
+    steps:
+      - name: Run CI
+        uses: crgl-ca/hn-fabfile/.github/actions/ci@0.11.0
+        with:
+          secrets: ${{ toJSON(secrets) }}
+          src: ${{ vars.SOURCE_DIR }}
+          settings: ${{ vars.DJANGO_SETTINGS_MODULE }}
+  cleanup:
+    needs: ci
+    runs-on: [hn, ccl]
+    steps:
+      - name: Cleanup
+        uses: crgl-ca/hn-fabfile/.github/actions/cleanup@0.11.0

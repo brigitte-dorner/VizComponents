@@ -1,7 +1,3 @@
-[build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
-
 [project]
 name = "viz_components"
 version = "0.0.9"
@@ -10,16 +6,139 @@ authors = [
 ]
 description = "A set of Django custom visual display components for use with Hydronet"
 readme = "README.md"
-requires-python = ">=3.8"
+requires-python = "~=3.10.0"
 classifiers = [
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
 dependencies = [
+    "Django>=4.2,<5.0",
 ]
 
 [project.urls]
-"Homepage" = "https://github.com/brigitte-dorner/VizComponents"
-"Bug Tracker" = "https://github.com/brigitte-dorner/VizComponents/issues"
+"Homepage" = "https://github.com/crgl-ca/hn-rt-viz"
+"Bug Tracker" = "https://github.com/crgl-ca/hn-rt-viz/issues"
 
+[dependency-groups]
+format = [
+    "pre-commit~=4.0",              # https://github.com/pre-commit/pre-commit
+    "isort",
+    "black~=26.1",                  # https://github.com/psf/black
+    "djade~=1.9.0",                 # https://pypi.org/project/djade/
+    "djhtml~=3.0.7",                # https://pypi.org/project/djhtml/
+]
+lint = [
+    "flake8",
+    "flake8-bugbear",
+    "flake8-isort~=7.0",            # https://github.com/gforcada/flake8-isort
+    "pylint-django==2.7.0",         # https://github.com/PyCQA/pylint-django
+]
+test = [
+    "pytest~=9.0",
+    "pytest-django~=4.7",           # https://github.com/pytest-dev/pytest-django
+    "pytest-cov~=7.0",              # https://github.com/pytest-dev/pytest-cov
+    "django-coverage-plugin~=3.1",  # https://github.com/nedbat/django_coverage_plugin
+    "pytest-django-queries~=1.3.0", # https://github.com/NyanKiyoshi/pytest-django-queries
+    "pytest-sugar~=1.1",            # https://github.com/Frozenball/pytest-sugar
+    "pytest-dependency==0.6.1",     # https://pypi.org/project/pytest-dependency/
+    "pytest-mock==3.15.1",          # https://pypi.org/project/pytest-mock/
+    "pytest-order==1.3.0",          # https://github.com/pytest-dev/pytest-order
+    "pytest-retry==1.7.0",          # https://pypi.org/project/pytest-retry
+    "pytest-mock==3.15.1",          # https://pypi.org/project/pytest-mock/
+    "pytest-xdist==3.8.0",          # https://pypi.org/project/pytest-xdist/
+    "factory-boy~=3.3.3",           # https://github.com/FactoryBoy/factory_boy
+    "Faker",                        # https://github.com/joke2k/faker
+]
+utils = [
+    "uv",
+    "invoke",                  # https://github.com/pyinvoke/invoke
+    "toml~=0.10.2",                 # https://github.com/toml-lang/toml
+    "invocations~=4.0",             # https://github.com/pyinvoke/invocations
+    "keyring~=25.4",                # https://github.com/jaraco/keyring
+    "cryptography~=46.0",           # https://github.com/pyca/cryptography
+    "bumpver~=2025.1131",           # https://github.com/mbarkhau/bumpver
+    "django-extensions~=4.1",       # https://github.com/django-extensions/django-extensions
+    "deptry",                       # https://deptry.com/
+    "hn-fabfile",
+]
+
+dev = [
+    {include-group = "utils"},
+    {include-group = "format"},
+    {include-group = "lint"},
+    {include-group = "test"},
+]
+
+[tool.uv.sources]
+hn-fabfile = { git = "ssh://git@github.com/crgl-ca/hn-fabfile.git", tag = "0.11.0" }
+
+[build-system]
+requires = ["uv_build>=0.9.6,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "viz_components"
+module-root = ""
+source-exclude = ["viz_components_project", "viz_components_project/*", "test_viz_components", "test_viz_components/*"]
+
+# Other Tools
+[tool.setuptools]
+include-package-data = true  # True by default, declarations in MANIFEST.in
+
+# required for pip install -e .
+[tool.setuptools.package-dir]
+"" = "."
+
+[tool.setuptools.packages.find]
+include = ["viz_components", "viz_components.*"]
+exclude = ["test_viz_components", "test_viz_components.*", "viz_components_project", "viz_components_project.*"]
+
+[tool.setuptools.package-data]
+"hn" = ["**/*.html", "**/static/**", "**/templates/**"]
+
+[tool.bumpver]
+current_version = "1.6.12"
+version_pattern = "MAJOR.MINOR.PATCH"
+commit_message = "Bump version: {old_version} --> {new_version}"
+commit = true
+tag = true
+push = true
+
+[tool.bumpver.file_patterns]
+"pyproject.toml" = ['version = "{version}"']
+"README.md" = ['badge/version-{version}', 'tags_ci.yml/badge.svg?branch={version}']
+"hn/__init__.py" = ['__version__ = "{version}"']
+
+[tool.black]
+target-version = ["py310", "py311"]
+
+[tool.isort]
+profile = "black"
+skip_gitignore = true
+
+# ==== pytest ====
+[tool.pytest]
+minversion = "6.0"
+DJANGO_SETTINGS_MODULE = "viz_components_project.settings"
+norecursedirs = [
+    ".git",
+]
+markers = [
+    "env(name): mark test to be skipped unless named environment using CLI option -E <name>",
+    "mail: mark tests that utilize the email backend",
+]
+filterwarnings = [
+    "ignore::pytest.PytestUnknownMarkWarning",
+    "ignore::django.utils.deprecation.RemovedInDjango51Warning",
+    "ignore::pytest.PytestCollectionWarning",
+    "ignore::DeprecationWarning",
+    "ignore:DateTimeField.*:RuntimeWarning",
+    "ignore::UserWarning", # django-fsm
+] # use -p no:warnings to suppress all
+
+# ==== Coverage ====
+[tool.coverage.run]
+include = ["viz_components/**"]
+omit = ["*/migrations/*", "*/tests/*"]
+plugins = ["django_coverage_plugin"]
